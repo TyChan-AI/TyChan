@@ -530,13 +530,17 @@ body.gated .api-pop,body.gated .admin,body.gated .hist,body.gated .hist-mask{dis
 [data-theme="dark"] .gate-msg{color:#e6a97c}
 [data-theme="dark"] .gate-msg.ok{color:#7ed8a4}
 
-/* ---------- 新手教程：非阻塞轻柔逐字渐显（无高亮框、无灰蒙层） ---------- */
-.tut{position:fixed;top:0;left:0;right:0;bottom:0;z-index:78;display:none;overflow:hidden;pointer-events:none}
+/* ---------- 新手教程：高亮目标 + 灰蒙层 + 期间锁住其他按钮 ---------- */
+.tut{position:fixed;top:0;left:0;right:0;bottom:0;z-index:78;display:none;overflow:hidden;pointer-events:auto}
 .tut.on{display:block}
-/* 已按用户要求移除：黄色高亮框、「点这里」标签、整屏灰蒙层。
-   保留空壳是为了不改动其余逻辑，display:none 保证绝不出现、绝不挡点击。 */
-.tut-dim{position:fixed;top:0;left:0;right:0;bottom:0;display:none}
-.tut-dim,.tut-focus,.tut-tag{display:none!important}
+/* 灰蒙层只负责吞点击；挖洞与暗化由 .tut-focus 的超大 box-shadow 完成 */
+.tut-dim{position:fixed;top:0;left:0;right:0;bottom:0;z-index:1;display:block;background:transparent;pointer-events:auto}
+.tut-focus{position:fixed;z-index:2;display:none;border-radius:14px;pointer-events:none;
+  box-shadow:0 0 0 2px rgba(191,226,246,.95),0 0 0 9999px rgba(12,18,22,.46),0 0 24px rgba(120,190,240,.55)}
+.tut-focus.on{display:block}
+.tut-tag{position:fixed;z-index:3;display:none;font-size:11.5px;font-weight:700;letter-spacing:.04em;
+  color:#0d2f45;background:#bfe2f6;border-radius:99px;padding:4px 11px;pointer-events:none}
+.tut-tag.on{display:block}
 .tut-line{position:absolute;z-index:3;max-width:78vw;font-size:18px;line-height:1.9;font-weight:400;
   color:var(--ink);letter-spacing:.04em;
   background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:14px;
@@ -726,7 +730,7 @@ body.gated .api-pop,body.gated .admin,body.gated .hist,body.gated .hist-mask{dis
 .dev-btns .btn{flex:1;min-width:110px;font-size:12px}
 
 /* ---------- 用户协议 ---------- */
-.doc-mask{position:fixed;top:0;left:0;right:0;bottom:0;z-index:74;background:rgba(12,18,22,.42);display:none;
+.doc-mask{position:fixed;top:0;left:0;right:0;bottom:0;z-index:86;background:rgba(12,18,22,.42);display:none;
   align-items:center;justify-content:center;padding:22px}
 .doc-mask.on{display:flex}
 .doc-card{width:100%;max-width:430px;max-height:82vh;overflow:auto;background:var(--panel);
@@ -937,6 +941,36 @@ body.gated .api-pop,body.gated .admin,body.gated .hist,body.gated .hist-mask{dis
 .offline-tag{color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.01em;
   margin-right:6px;white-space:nowrap}
 .msg.offline .bubble{border-color:var(--line)}
+
+/* ---------- v1.1.10 补丁：登录协议 / 层级显示 / 后台扩展 / 退出页 ---------- */
+.agree-mask{position:fixed;top:0;left:0;right:0;bottom:0;z-index:82;display:none;align-items:center;
+  justify-content:center;padding:24px;background:rgba(12,18,22,.42)}
+.agree-mask.on{display:flex}
+.agree-card{width:100%;max-width:360px;background:var(--panel);border:1px solid var(--line);
+  border-radius:18px;padding:26px 24px 22px;box-shadow:0 12px 36px rgba(16,24,30,.16)}
+.agree-card h3{margin:0 0 10px;font-size:18px;color:var(--ink)}
+.agree-card p{margin:0;font-size:13.5px;line-height:1.9;color:var(--muted)}
+.agree-btns{display:flex;gap:10px;margin-top:22px}
+.agree-btns button{flex:1;padding:12px 6px;border-radius:11px;font-size:13px;font-weight:700;
+  cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.agree-btns .yes{background:var(--accent);border-color:var(--accent);color:#fff}
+.exit-page{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;background:var(--bg);color:var(--ink);font-size:19px;
+  font-weight:700;gap:12px}
+.exit-page small{font-size:12.5px;font-weight:500;color:var(--muted)}
+.api-layer{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.api-layer-t{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.api-layer-row{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);padding:3px 0}
+.api-layer-row b{font-weight:700;color:var(--ink)}
+.api-layer-row.on,.api-layer-row.on b{color:var(--accent);font-weight:700}
+.api-layer-row i{font-style:normal;width:16px;text-align:center;opacity:.75}
+.dev-filter{margin:10px 0}
+.dev-filter select{width:100%;height:38px;padding:6px 10px;border:1px solid var(--line);
+  border-radius:10px;background:var(--bg);color:var(--ink);font-size:13px}
+.dev-kv{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);line-height:1.95}
+.dev-kv b{color:var(--ink)}
+.dev-table{font-size:12px;line-height:1.95;color:var(--muted);word-break:break-all}
+.dev-table .on{color:var(--accent);font-weight:700}
 </style>
 </head>
 <body>
@@ -988,6 +1022,7 @@ body.gated .api-pop,body.gated .admin,body.gated .hist,body.gated .hist-mask{dis
 <div class="api-pop" id="apiPanel" role="dialog" aria-label="选择模型">
   <div class="api-head"><b>选择模型</b><div class="sp"></div><button class="api-close" id="apiClose" title="关闭">×</button></div>
   <div class="api-current">当前 · <b id="apiCurrentName">TyChan 本地模型</b></div>
+  <div class="api-layer" id="apiLayer"></div>
   <div class="api-list" id="apiChips"></div>
   <div class="api-foot" id="apiFoot">联网好好聊，断网不白屏 · 断网时切回基础模式</div>
   <div class="api-msg" id="apiMsg"></div>
@@ -1102,6 +1137,18 @@ body.gated .api-pop,body.gated .admin,body.gated .hist,body.gated .hist-mask{dis
 
 <div class="toast" id="toast"></div>
 
+<!-- ============ 登录页用户协议确认 ============ -->
+<div class="agree-mask" id="agreeMask" role="dialog" aria-modal="true">
+  <div class="agree-card">
+    <h3>用户协议</h3>
+    <p id="agreeText">还没有勾选同意《TyChan 用户协议》。是否同意后继续使用？不同意将退出程序。</p>
+    <div class="agree-btns">
+      <button id="agreeNo">不同意，退出</button>
+      <button class="yes" id="agreeYes">同意并继续</button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ v1.1.0 账号门 ============ -->
 <div class="gate" id="gate">
   <div class="gate-card" id="gateCard"></div>
@@ -1110,6 +1157,8 @@ body.gated .api-pop,body.gated .admin,body.gated .hist,body.gated .hist-mask{dis
 <!-- ============ 新手教程 ============ -->
 <div class="tut" id="tut">
   <div class="tut-dim" id="tutDim"></div>
+  <div class="tut-focus" id="tutFocus"></div>
+  <div class="tut-tag" id="tutTag">点这里</div>
   <button class="tut-skip" id="tutSkip">跳过教程</button>
   <div id="tutLines"></div>
   <div class="tut-hint" id="tutHint">按提示做一下，就带您熟悉 TyChan</div>
@@ -2653,7 +2702,7 @@ const API_PRESETS = {
   tychan: { label:'TyChan（默认）', url:OPEN_CHAT_URL, model:'openai', key:'', noKey:true },
   siliconflow: { label:'硅基流动', url:'https://api.siliconflow.cn/v1/chat/completions',
     model:'Qwen/Qwen2.5-7B-Instruct' },
-  zai: { label:'智谱 Z.AI', url:'https://api.z.ai/api/paas/v4/chat/completions',
+  zai: { label:'智谱清言（国内版）', url:'https://open.bigmodel.cn/api/paas/v4/chat/completions',
     model:'glm-5.3' },
   deepseek: { label:'DeepSeek', url:'https://api.deepseek.com/chat/completions',
     model:'deepseek-flash' }
@@ -2795,7 +2844,8 @@ const state = {
     preset:DEFAULT_PRESET, key:'', base:PRESETS.deepseek.base, model:PRESETS.deepseek.model,
     temp:0.6, history:20, max:1600, stream:true, theme:'light', local:true, userName:'', apiToken:'', consent:null, contrib:false,
     builtinAI:true, cloudOn:true, cloudUrl:'https://text.pollinations.ai/openai',
-    cloudKey:'', cloudModel:'openai', cloudSimple:false, cloudAll:false, provider:'tychan'
+    cloudKey:'', cloudModel:'openai', cloudSimple:false, cloudAll:false, provider:'tychan',
+    locPromptDone:false
   }, load(K.set,{})),
   apiProfiles: load(K.profiles,{}),
   favorites: load(K.fav,[]),
@@ -3244,7 +3294,7 @@ function exportContrib(){
 let consentAsked = false, consentTimer = null;
 /* 只要还有更高的模态层在，就先不问；主界面空闲了再轻轻浮出 */
 function anyModalOn(){
-  return ['gate','tut','locMask','docMask','dev','admin','hist','apiPanel','consentMask']
+  return ['gate','tut','locMask','docMask','agreeMask','dev','admin','hist','apiPanel','consentMask']
     .some(id=>{ const e=$(id); return e && e.classList.contains('on'); });
 }
 function scheduleConsent(){
@@ -4072,14 +4122,31 @@ function providerLabel(id){
 }
 function providerDesc(id){
   if(id==='tychan') return '本地运行 · 断网也能聊';
-  const map={ siliconflow:'云端 reasoning · 深度推理', zai:'云端 reasoning · 联网问答', deepseek:'云端 reasoning · 深度推理' };
+  const map={ siliconflow:'云端 reasoning · 深度推理', zai:'云端 reasoning · 国内直连', deepseek:'云端 reasoning · 深度推理' };
   return map[id] || '云端推理服务';
+}
+/* 选项顺序固定，不再由对象键序/状态拼凑；接管层级按优先级从高到低显示 */
+const API_ORDER = ['tychan','siliconflow','zai','deepseek'];
+function renderApiLayer(){
+  const el=$('apiLayer'); if(!el) return;
+  const s=state.settings, cur=currentProvider();
+  const cloud = s.cloudOn !== false && cur !== 'tychan';
+  const active = cloud ? 0 : (s.builtinAI !== false ? 1 : 2);
+  const rows = [
+    ['①','云端对话服务', cloud ? '当前生效' : '未接管'],
+    ['②','浏览器内置 AI', active===1 ? '当前生效' : (s.builtinAI===false?'已关闭':'待命')],
+    ['③','本地基础模式', active===2 ? '当前生效' : '断网兜底']
+  ];
+  setHTML(el, '<div class="api-layer-t">接管层级（按优先级，顺序固定）</div>'
+    + rows.map((r,i)=>'<div class="api-layer-row'+(i===active?' on':'')+'"><i>'+r[0]
+      +'</i><b>'+r[1]+'</b><span>· '+r[2]+'</span></div>').join(''));
 }
 function buildApiChips(){
   const box=$('apiChips'); if(!box) return;
   const cur=currentProvider();
   box.innerHTML='';
-  Object.keys(API_PRESETS).forEach(id=>{
+  renderApiLayer();
+  API_ORDER.filter(id=>API_PRESETS[id]).forEach(id=>{
     const b=document.createElement('button');
     b.type='button'; b.className='api-item'+(id===cur?' on':'');
     b.dataset.api=id;
@@ -4212,10 +4279,12 @@ function showGate(kind, opt){
       + '<div class="field"><label>账号</label><input id="gUser" autocomplete="off" spellcheck="false" placeholder="6 位账号"></div>'
       + '<div class="field"><label>密码</label><input id="gPwd" type="password" autocomplete="off" placeholder="请输入密码"></div>'
       + '<button class="gate-btn" id="gGo">登录</button>'
+      + '<div class="gate-agree"><input type="checkbox" id="gAgree"'+(state.agreement?' checked':'')+'><span>已阅读并同意 <a id="gDoc">《TyChan 用户协议》</a></span></div>'
       + '<div class="gate-links"><button id="gReg">我要注册</button><button id="gFind">找回密码</button><button id="gGuest">访客模式</button></div>'
       + '<div class="gate-msg" id="gateMsg"></div>'
       + '<div class="gate-note">连续五次密码错误需等待重试；三十天未使用会要求重新登录。</div>';
     $('gGo').onclick = doLogin;
+    $('gDoc').onclick = showAgreement;
     $('gReg').onclick = ()=>showGate('register');
     $('gFind').onclick = ()=>showGate('find');
     $('gGuest').onclick = enterGuest;
@@ -4278,12 +4347,41 @@ function doLogin(){
     return;
   }
   lk.fails = 0; lk.until = 0; lk.round = 0; save(K.accounts, state.accounts);
+  const box=$('gAgree');
+  if(box && !box.checked && !state.agreement){ askAgreementOnLogin(u); return; }
+  finishLogin(u);
+}
+function finishLogin(u){
   setSession(u, false);
   state.guestAsks = 0;
+  state.agreement = true; save(K.agreement, true);
   logEvent('login', u);
   document.body.classList.remove('gated');
   $('gate').classList.remove('on');
   afterLogin();
+}
+/* 没勾协议就登录 → 弹窗问一次；同意进下一步，不同意直接退出程序 */
+function askAgreementOnLogin(u){
+  const m=$('agreeMask');
+  if(!m){
+    if(confirm('是否同意《TyChan 用户协议》？同意后继续使用，不同意将退出。')) finishLogin(u);
+    else exitApp();
+    return;
+  }
+  $('agreeYes').onclick = ()=>{ m.classList.remove('on'); finishLogin(u); };
+  $('agreeNo').onclick  = ()=>{ m.classList.remove('on'); exitApp(); };
+  m.classList.add('on');
+  logEvent('agreement_ask', u);
+}
+function exitApp(){
+  try{
+    if(window.TyChanNative && typeof window.TyChanNative.exitApp === 'function'){
+      window.TyChanNative.exitApp(); return;
+    }
+  }catch(e){}
+  /* 网页兜底：没有原生桥时显示退出页，不再允许进入 */
+  document.body.innerHTML='<div class="exit-page">已退出 TyChan<small>不同意用户协议则无法使用</small></div>';
+  logEvent('agreement_decline_exit','');
 }
 function doRegister(){
   const u = String($('rUser').value||'').trim(), p = String($('rPwd').value||'');
@@ -4375,10 +4473,20 @@ const TUT_STEPS = [
   { sel:'#histBtn',  html:'<b>向右滑</b>，或者点左上角，能翻历史对话。', hint:'向右滑一下，或点左上角看历史', tag:'' }
 ];
 let tutStep = 0, tutTimers = [], tutDone = false, tutTap = null, tutSwipe = null;
+let tutGuard = null, tutFocusRect = null;
 function clearTutTimers(){ tutTimers.forEach(clearTimeout); tutTimers = []; }
 function untutGuide(){
   if(tutTap){ document.removeEventListener('click', tutTap); tutTap=null; }
   if(tutSwipe){ document.removeEventListener('touchend', tutSwipe); tutSwipe=null; }
+  if(tutGuard){
+    document.removeEventListener('click', tutGuard, true);
+    document.removeEventListener('pointerdown', tutGuard, true);
+    tutGuard=null;
+  }
+  const f=$('tutFocus'), t=$('tutTag');
+  if(f) f.classList.remove('on');
+  if(t) t.classList.remove('on');
+  tutFocusRect=null;
 }
 function tutNext(){
   if(tutDone) return;
@@ -4413,8 +4521,53 @@ function typeTutLine(el, html){
     tutTimers.push(setTimeout(tick, 62));
   })();
 }
-/* 不再画高亮框：教程文字本身带指引，画框只会遮住按钮、影响观感 */
-function placeTutFocus(){ return null; }
+/* 高亮目标：量真实矩形，画亮边 + 挖洞暗化，并记下唯一可点范围 */
+function placeTutFocus(sel){
+  const f=$('tutFocus'), tag=$('tutTag');
+  if(!f || !tag) return null;
+  const el=document.querySelector(sel);
+  if(!el){ f.classList.remove('on'); tag.classList.remove('on'); tutFocusRect=null; return null; }
+  const r=el.getBoundingClientRect();
+  if(!r.width || !r.height){ f.classList.remove('on'); tag.classList.remove('on'); tutFocusRect=null; return null; }
+  const pad=7;
+  const box={ x:Math.max(0,r.left-pad), y:Math.max(0,r.top-pad),
+              w:r.width+pad*2, h:r.height+pad*2 };
+  f.style.left=box.x+'px'; f.style.top=box.y+'px';
+  f.style.width=box.w+'px'; f.style.height=box.h+'px';
+  f.classList.add('on');
+  tag.style.left=Math.max(8, box.x)+'px';
+  tag.style.top=Math.max(8, box.y-30)+'px';
+  tag.classList.add('on');
+  tutFocusRect=box;
+  return { y:box.y, h:box.h };
+}
+/* 教程期间锁住其他按钮：捕获阶段吞掉非高亮区的点击；命中高亮区才代为触发目标 */
+function installTutGuard(){
+  if(tutGuard) return;
+  tutGuard = e=>{
+    if(tutDone || !$('tut').classList.contains('on')) return true;
+    /* 只放行教程自己的可交互控件；全屏 .tut-dim 不算，否则坐标判定永远走不到 */
+    if(e.target && e.target.closest && (e.target.closest('#tutCenter')
+        || e.target.closest('#tutFinal') || e.target.id==='tutSkip')) return true;
+    const r=tutFocusRect;
+    const hit = r && e.clientX>=r.x && e.clientX<=r.x+r.w && e.clientY>=r.y && e.clientY<=r.y+r.h;
+    if(hit){
+      /* pointerdown 必须放行，否则 Chromium 不再派发兼容 click；
+         洞口的真实 target 是遮罩层，所以 click 时由这里代为触发目标，不会双重触发 */
+      if(e.type!=='click') return true;
+      e.preventDefault(); e.stopPropagation();
+      const step=TUT_STEPS[tutStep], el=step && document.querySelector(step.sel);
+      if(el){
+        if(el.tagName==='TEXTAREA' || el.tagName==='INPUT'){ try{ el.focus(); }catch(_){} }
+        else { try{ el.click(); }catch(_){} }
+      }
+      tutNext(); return false;
+    }
+    e.preventDefault(); e.stopPropagation(); return false;
+  };
+  document.addEventListener('click', tutGuard, true);
+  document.addEventListener('pointerdown', tutGuard, true);
+}
 
 function showTutLine(n){
   const box = $('tutLines'); box.innerHTML = '';
@@ -4434,9 +4587,8 @@ function showTutLine(n){
   $('tutHint').textContent = step.hint;
   typeTutLine(el, step.html);
 
-  /* 关键：绝不 preventDefault / stopPropagation，也不在捕获阶段监听。
-     教程只是"陪着走"，点设置、点历史、点输入框全都照常生效。 */
-  tutTap = e=>{ if(!e.target || !e.target.closest || !e.target.closest('.app')) return; tutNext(); };
+  /* 高亮目标之外一律拦截：教程期间不能点设置、历史或其它按钮 */
+  installTutGuard();
   tutSwipe = e=>{
     if(n < 2 || !e.changedTouches || !e.changedTouches.length) return;
     const dx = e.changedTouches[0].clientX - (window.__tutX0 || 0);
@@ -4446,7 +4598,6 @@ function showTutLine(n){
   /* 延迟一拍注册，避免启动教程的那次点击本身冒泡上来误推进 */
   tutTimers.push(setTimeout(()=>{
     if(tutDone) return;
-    document.addEventListener('click', tutTap);
     document.addEventListener('touchend', tutSwipe);
   }, 0));
 }
@@ -4570,10 +4721,19 @@ function onLocDenied(unsupported){
 function finishLocation(){
   logEvent('enter_main','');
   bootReady();
-  if(state.messages.length) renderHistory(); else renderWelcome();
+  if(!window.__tyColdStarted){
+    window.__tyColdStarted = true;
+    /* 每次冷启动开新话题：先把上一轮归档进历史，不丢记录 */
+    if(state.messages.length) newConversation();
+    else renderWelcome();
+  } else if(state.messages.length) renderHistory();
+  else renderWelcome();
   toast('TyChan 已就绪');
 }
 function startLocationFlow(){
+  /* 位置授权只问一次：首次进入走说明流程，之后静默续用上次选择 */
+  if(state.settings.locPromptDone){ finishLocation(); return; }
+  state.settings.locPromptDone = true; save(K.set, state.settings);
   /* 教程走完才请求权限，避免浏览器弹窗与教程叠在一起 */
   requestLocationAndExplain();
   scheduleConsent();          // 位置弹窗结束后、主界面空闲时才问同意
@@ -4919,8 +5079,38 @@ function devStats(){
   const asks = state.convs.reduce((n,c)=>n+(c.messages||[]).filter(m=>m.role==='user').length,0)
     + state.messages.filter(m=>m.role==='user').length;
   const consent = Object.values(state.accounts||{}).filter(a=>a.consent).length;
+  const msgs = state.convs.reduce((n,c)=>n+(c.messages||[]).length,0) + state.messages.length;
+  const u=storageUsage();
   return { users:Object.keys(state.accounts||{}).length, convs:state.convs.length,
-    asks, logs:state.logs.length, contrib:state.contrib.length, consent };
+    asks, logs:state.logs.length, contrib:state.contrib.length, consent,
+    msgs, favs:state.favorites.length, misses:state.misses.length,
+    groups:state.histGroups.length, cached:state.offlineCache.length,
+    events:Object.keys(logKindCounts()).length, storageKB:Math.round(u.total/1024) };
+}
+/* 本机各存储键占用（字节按 UTF-16 粗算，仅用于一眼看量级） */
+function storageUsage(){
+  let total=0; const rows=[];
+  try{
+    Object.values(K).forEach(k=>{
+      const v=localStorage.getItem(k)||''; const sz=v.length*2;
+      total+=sz; rows.push([k.replace('cloud_tutor_',''), sz]);
+    });
+  }catch(e){}
+  return { total, rows:rows.sort((a,b)=>b[1]-a[1]) };
+}
+function logKindCounts(){
+  const m={}; state.logs.forEach(l=>{ const k=String(l.kind||'other'); m[k]=(m[k]||0)+1; });
+  return m;
+}
+/* 后台动作统一门禁：口令进入后才有 devOK；关闭后台即失效 */
+function devGuard(){
+  if(state.devOK) return true;
+  toast('后台权限已失效，请重新进入'); closeDev(); return false;
+}
+function lastActiveOf(user){
+  let t=0;
+  state.logs.forEach(l=>{ if(l.user===user && Number(l.t||0)>t) t=Number(l.t||0); });
+  return t ? stamp(t) : '—';
 }
 function contribSummary(){
   /* 自动总结：条数、活跃时段、高频实词（去停用词），给运营一眼看懂能补什么语料 */
@@ -4944,7 +5134,9 @@ function openDev(){
   const st=devStats();
   const rows=Object.keys(state.accounts||{}).map(u=>{
     const a=state.accounts[u];
-    return '<div class="dev-log">· '+esc(u)+' · '+stamp(a.at)+' · 贡献'+(a.consent?'已同意':'未同意')+'</div>';
+    return '<div class="dev-log">· '+esc(u)+' · 建于 '+stamp(a.at)+' · 找回问题：'+esc(a.q||'—')
+      +' · 贡献'+(a.consent?'已同意':'未同意')+(a.owner?' · 管理员':'')
+      +' · 最近活跃 '+esc(lastActiveOf(u))+'</div>';
   }).join('') || '<div class="dev-log">（暂无注册账号）</div>';
   const contribList = state.contrib.map((x,i)=>
     (i+1)+'. '+stamp(x.t||Date.now())+'  '+String(x.q||'')).join('\n') || '（空）';
@@ -4958,6 +5150,19 @@ function openDev(){
       +(id==='tychan'?'':'<div class="field"><label>API 密钥</label><input data-f="key" data-p="'+id+'" type="password" value="'+esc(c.key||'')+'" placeholder="由运营方填写"></div>')
       +'</div>';
   }).join('');
+  /* 会话明细、事件统计、存储明细 */
+  const convRows = state.convs.slice(0,40).map(c=>
+    '<div class="dev-log">· '+esc(c.title||'新对话')+' · '+(c.messages||[]).length+' 条 · '
+    +stamp(c.at||Date.now())+(c.pinned?' · 置顶':'')+(c.group?' · '+esc(c.group):'')+'</div>'
+  ).join('') || '<div class="dev-log">（暂无历史会话）</div>';
+  const ev=logKindCounts();
+  const evTop=Object.keys(ev).sort((a,b)=>ev[b]-ev[a]).slice(0,12)
+    .map(k=>esc(k)+'×'+ev[k]).join('、') || '（无）';
+  const u=storageUsage();
+  const stoRows=u.rows.slice(0,14).map(r=>
+    '<div class="dev-log">· '+esc(r[0])+' · '+Math.round(r[1]/1024)+' KB</div>').join('');
+  const kinds=Object.keys(ev).sort();
+  const ua=String(navigator.userAgent||'').slice(0,110);
   setHTML($('devBody'),
     '<div class="dev-stats">'
     +'<div class="dev-stat"><b>'+st.users+'</b><small>注册账号</small></div>'
@@ -4967,20 +5172,41 @@ function openDev(){
     +'<div class="dev-stat"><b>'+st.consent+'</b><small>同意改进</small></div>'
     +'<div class="dev-stat"><b>'+st.logs+'</b><small>日志条目</small></div>'
     +'</div>'
+    +'<div class="dev-box"><h4>运行概览 · 更多数据</h4><div class="dev-kv">'
+    +'<span>累计消息 <b>'+st.msgs+'</b></span><span>收藏 <b>'+st.favs+'</b></span>'
+    +'<span>没接住 <b>'+st.misses+'</b></span><span>分组 <b>'+st.groups+'</b></span>'
+    +'<span>离线缓存 <b>'+st.cached+'</b> 条</span><span>事件种类 <b>'+st.events+'</b></span>'
+    +'<span>本机存储 <b>'+st.storageKB+'</b> KB</span>'
+    +'<span>当前服务 <b>'+esc(providerLabel(currentProvider()))+'</b></span>'
+    +'<span>主题 <b>'+esc(String(document.documentElement.getAttribute('data-theme')||'light'))+'</b></span>'
+    +'<span>屏幕 <b>'+window.innerWidth+'×'+window.innerHeight+'</b></span>'
+    +'</div><div class="dev-log" style="margin-top:8px">UA：'+esc(ua)+'</div>'
+    +'<div class="dev-log">事件频次：'+evTop+'</div>'
+    +'<div class="dev-log">存储明细（前 14 项）：</div>'+stoRows+'</div>'
+    +'<div class="dev-box"><h4>账号明细（含找回问题 / 最近活跃）</h4>'+rows
+    +'<div class="dev-btns"><button class="btn" id="devExportAccounts">导出账号明细</button></div></div>'
+    +'<div class="dev-box"><h4>会话明细（最近 '+Math.min(40,state.convs.length)+' 个）</h4>'+convRows
+    +'<div class="dev-btns"><button class="btn" id="devExportConvs">导出会话明细</button></div></div>'
     +'<div class="dev-box"><h4>接口配置（前端只显示可选模型）</h4>'+apiRows
     +'<div class="dev-btns"><button class="btn fill" id="devSaveApi">保存接口配置</button></div></div>'
     +'<div class="dev-box"><h4>贡献内容 · 自动总结</h4><div class="dev-log">'+esc(contribSummary())+'</div>'
     +'<div class="dev-btns"><button class="btn fill" id="devCopyContrib">一键复制总结与清单</button>'
     +'<button class="btn" id="devExportContrib">导出清单</button></div>'
     +'<div class="dev-log" style="margin-top:12px;max-height:200px">'+esc(contribList.slice(0,4000))+'</div></div>'
-    +'<div class="dev-box"><h4>账号信息</h4>'+rows+'</div>'
-    +'<div class="dev-box"><h4>运行日志（最近 120 条）</h4><div class="dev-log">'+esc(logList.slice(0,8000))+'</div>'
+    +'<div class="dev-box"><h4>日志中心（可按类型筛选）</h4>'
+    +'<div class="dev-filter"><select id="devLogKind"><option value="">全部类型</option>'
+    +kinds.map(k=>'<option value="'+esc(k)+'">'+esc(k)+' ('+ev[k]+')</option>').join('')+'</select></div>'
+    +'<div class="dev-log" id="devLogBox">'+esc(logList.slice(0,8000))+'</div>'
     +'<div class="dev-btns"><button class="btn" id="devCopyLogs">复制日志</button>'
-    +'<button class="btn danger" id="devClearLogs">清除日志</button>'
-    +'<button class="btn" id="devChangePwd">修改后台口令</button>'
-    +'<button class="btn" id="devExportAll">导出后台数据</button></div></div>');
+    +'<button class="btn" id="devExportLogs">导出全量日志</button>'
+    +'<button class="btn danger" id="devClearLogs">清除日志</button></div></div>'
+    +'<div class="dev-box"><h4>管理工具（需后台权限）</h4>'
+    +'<div class="dev-btns"><button class="btn" id="devChangePwd">修改后台口令</button>'
+    +'<button class="btn" id="devExportAll">导出后台数据</button>'
+    +'<button class="btn danger" id="devClearChat">清空聊天与历史</button></div></div>');
   $('dev').classList.add('on');
   $('devSaveApi').onclick = ()=>{
+    if(!devGuard()) return;
     $('devBody').querySelectorAll('input[data-p]').forEach(inp=>{
       const id=inp.dataset.p, f=inp.dataset.f;
       state.profiles[id]=state.profiles[id]||{};
@@ -4998,19 +5224,66 @@ function openDev(){
     }
   };
   $('devCopyContrib').onclick = ()=>{
+    if(!devGuard()) return;
     copyText('TyChan · 贡献内容（已脱敏）\n\n共 '+state.contrib.length+' 条\n\n'
       + contribSummary()+'\n\n'+contribList);
     toast('已复制，可直接用于训练研究');
   };
-  $('devExportContrib').onclick = ()=>downloadBlob('TyChan-贡献内容.txt', contribList, 'text/plain;charset=utf-8');
-  $('devCopyLogs').onclick = ()=>{ copyText(logList); toast('日志已复制'); };
-  $('devClearLogs').onclick = ()=>{ state.logs=[]; save(K.logs,[]); openDev(); toast('日志已清除'); };
+  $('devExportContrib').onclick = ()=>{ if(devGuard()) downloadBlob('TyChan-贡献内容.txt', contribList, 'text/plain;charset=utf-8'); };
+  $('devLogKind').onchange = ()=>{
+    const k=String($('devLogKind').value||'');
+    const list=state.logs.filter(l=>!k||l.kind===k).slice(-300).reverse()
+      .map(l=>stamp(l.t)+'  ['+l.kind+']  '+l.user+'  '+l.detail).join('\n') || '（空）';
+    $('devLogBox').textContent=list.slice(0,16000);
+  };
+  $('devCopyLogs').onclick = ()=>{ if(devGuard()){ copyText(logList); toast('日志已复制'); } };
+  $('devExportLogs').onclick = ()=>{
+    if(!devGuard()) return;
+    const all=state.logs.map(l=>stamp(l.t)+'  ['+l.kind+']  '+l.user+'  '+l.detail).join('\n');
+    downloadBlob('TyChan-全量日志.txt', all, 'text/plain;charset=utf-8');
+    toast('已导出 '+state.logs.length+' 条日志');
+  };
+  $('devClearLogs').onclick = ()=>{
+    if(!devGuard()) return;
+    if(!confirm('确定清除全部运行日志吗？')) return;
+    state.logs=[]; save(K.logs,[]); openDev(); toast('日志已清除');
+  };
+  $('devExportAccounts').onclick = ()=>{
+    if(!devGuard()) return;
+    const rows=Object.keys(state.accounts||{}).map(u=>({user:u, created:stamp(state.accounts[u].at),
+      question:state.accounts[u].q||'', consent:!!state.accounts[u].consent,
+      owner:!!state.accounts[u].owner, lastActive:lastActiveOf(u)}));
+    downloadBlob('TyChan-账号明细.json', JSON.stringify(rows,null,2), 'application/json;charset=utf-8');
+    toast('已导出 '+rows.length+' 个账号');
+  };
+  $('devExportConvs').onclick = ()=>{
+    if(!devGuard()) return;
+    downloadBlob('TyChan-会话明细.json', JSON.stringify(state.convs,null,2), 'application/json;charset=utf-8');
+    toast('已导出 '+state.convs.length+' 个会话');
+  };
   $('devChangePwd').onclick = ()=>{ $('dev').classList.remove('on'); askDevPwd(true); };
+  $('devClearChat').onclick = ()=>{
+    if(!devGuard()) return;
+    if(!confirm('确定清空聊天与历史会话吗？（账号、设置、日志保留）')) return;
+    state.messages=[]; state.convs=[]; state.activeConv=null; state.lastChain=null;
+    save(K.chat,state.messages); save(K.convs,state.convs);
+    renderWelcome(); renderHistList();
+    logEvent('dev_clear_chat',''); toast('聊天与历史已清空'); openDev();
+  };
   $('devExportAll').onclick = ()=>{
-    const d={ app:'TyChan-dev', at:new Date().toISOString(), stats:devStats(),
-      accounts:Object.keys(state.accounts||{}).map(u=>({user:u,at:state.accounts[u].at,consent:!!state.accounts[u].consent})),
-      logs:state.logs, contrib:state.contrib, conversations:state.convs.length };
+    if(!devGuard()) return;
+    const d={ app:'TyChan-dev', at:new Date().toISOString(), version:'1.1.10', stats:devStats(),
+      accounts:Object.keys(state.accounts||{}).map(u=>({user:u,at:state.accounts[u].at,
+        question:state.accounts[u].q||'',consent:!!state.accounts[u].consent,owner:!!state.accounts[u].owner})),
+      logs:state.logs, eventCounts:logKindCounts(), storage:storageUsage(),
+      contrib:state.contrib, conversations:state.convs, groups:state.histGroups,
+      currentMessages:state.messages.length, provider:currentProvider(),
+      settings:{ cloudOn:state.settings.cloudOn, cloudAll:state.settings.cloudAll,
+        builtinAI:state.settings.builtinAI, locAllow:state.settings.locAllow,
+        theme:state.settings.theme } };
+    /* 密钥一律不进导出文件 */
     downloadBlob('TyChan-后台数据.json', JSON.stringify(d,null,2), 'application/json;charset=utf-8');
+    logEvent('dev_export','');
   };
   logEvent('dev_open','');
 }
@@ -5129,8 +5402,11 @@ function initV110Events(){
   $('tutSkip').onclick = ()=>{ tutDone=true; untutGuide(); clearTutTimers(); showTutCenter(); };
   $('locSwitch').onclick = ()=>{
     const on = !$('locSwitch').classList.contains('on');
+    const wasDenied = state.settings.locAllow === false;
     $('locSwitch').classList.toggle('on', on);
-    state.settings.locAllow = on; save(K.set,state.settings);
+    state.settings.locAllow = on;
+    if(on && wasDenied) state.settings.locPromptDone = false;  // 主动重开时允许再问一次
+    save(K.set,state.settings);
     toast(on?'位置与天气已开启':'位置与天气已关闭');
     logEvent('loc_switch', on?'on':'off');
   };
@@ -5202,6 +5478,9 @@ function init(){
     if(!app) return;
     const vv=window.visualViewport;
     const inner=window.innerHeight || document.documentElement.clientHeight || 640;
+    const base=Number(window.__tyBaseInner||0) || inner;
+    /* APK / adjustResize：layout viewport 自己缩到了可视区，此时 vv.height≈inner 不是"vv 没变" */
+    const layoutResized = inner < base - 60;
     let h, off=0;
     if(vv){
       h=Math.max(240, Math.round(vv.height));
@@ -5210,7 +5489,9 @@ function init(){
          此时无法从 JS 读到键盘高度，只能按屏幕比例估算，把输入区抬到键盘上沿。
          条件收紧到「焦点在输入框 且 vv 没变小」，避免误伤正常浏览器。 */
       if((kbFocused || document.activeElement===input) && vv.height >= inner - 8){
-        h = Math.max(240, Math.round(inner * 0.62));
+        /* 只有真·读不到键盘高度时才按比例估；APK 里 inner 已缩小，直接用可视区高度贴键盘 */
+        h = layoutResized ? Math.max(240, Math.round(vv.height + off))
+                          : Math.max(240, Math.round(inner * 0.62));
       }
     }else{
       /* 没有 visualViewport：用 window resize 推断，再兜底按比例压 */
@@ -5229,11 +5510,11 @@ function init(){
        也防止补过头把输入框压到键盘下面。vv 正常变化时 gap≈0，不会触发。 */
     /* 只有当 visualViewport 真的缩小了，vv.height 才是可信的"键盘上沿"；
        vv 完全不变的兜底分支拿不到真值，不能用 inner 当目标，否则会把输入框撑到键盘下面。 */
-    if((kbFocused || document.activeElement===input) && vv && vv.height < inner - 8){
+    if((kbFocused || document.activeElement===input) && vv && (vv.height < inner - 8 || layoutResized)){
       requestAnimationFrame(()=>{
         try{
           const c=document.querySelector('.composer').getBoundingClientRect();
-          const target=vv.height + (vv.offsetTop||0);
+          const target=layoutResized ? inner : vv.height + (vv.offsetTop||0);
           const gap=Math.round(target - c.bottom);
           if(Math.abs(gap)>4 && Math.abs(gap)<Math.max(170, inner*0.28)){
             const h2=Math.max(240, h+gap);

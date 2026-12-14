@@ -20,8 +20,16 @@ jobs:
 
       - name: 装 platform / build-tools
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools" > /dev/null
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "SDK=$SDK"
+          SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SM" ]; then
+            echo "$SDK/cmdline-tools/latest/bin" >> $GITHUB_PATH
+            yes | "$SM" --licenses > /dev/null || true
+            "$SM" "platforms;android-34" "build-tools;34.0.0" "platform-tools" > /dev/null || true
+          else
+            echo "没找到 sdkmanager，交给 Gradle 自己装"
+          fi
 
       - name: 装 Gradle
         uses: gradle/actions/setup-gradle@v3
